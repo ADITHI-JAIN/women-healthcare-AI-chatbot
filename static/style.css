@@ -1,0 +1,191 @@
+/* 🌸 Base Style */
+body {
+  font-family: Arial, sans-serif;
+  background: #fff5f8;
+  color: #333;
+  padding: 20px;
+  text-align: center;
+}
+
+/* 🌷 Chatbot Title */
+h2 {
+  color: #ec407a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* 💬 Chat Box */
+#chat-box {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fff;
+  height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 🤖 BOT MESSAGE */
+.bot {
+  background: #fce4ec;
+  padding: 10px 14px;
+  margin: 5px 0;
+  border-radius: 12px 12px 12px 0;
+  align-self: flex-start;
+  max-width: 75%;
+  width: fit-content;
+  word-wrap: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* 🧍 USER MESSAGE */
+.user {
+  background: #e3f2fd;
+  padding: 10px 14px;
+  margin: 5px 0;
+  border-radius: 12px 12px 0 12px;
+  align-self: flex-end;
+  max-width: 75%;
+  width: fit-content;
+  word-wrap: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* 🌼 Chat Input Section */
+#chat-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  max-width: 900px;
+  margin: 15px auto;
+  background: #fff5f8;
+  padding: 10px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* ✏️ User Input Box */
+#user-input {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+#user-input:focus {
+  border-color: #ec407a;
+  box-shadow: 0 0 6px rgba(236, 64, 122, 0.3);
+}
+
+/* 🚀 Send Button */
+#chat-form button {
+  background: #ec407a;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  margin-left: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#chat-form button:hover {
+  background: #d81b60;
+  transform: scale(1.03);
+}
+
+/* 🌺 Update Form Section */
+#update-form {
+  background: #ffe6ef;
+  border-radius: 10px;
+  padding: 15px;
+  width: 95%;
+  max-width: 900px;
+  margin: 20px auto;
+  text-align: left;
+  font-size: 14px;
+}
+
+#update-form h3 {
+  color: #ec407a;
+  margin-bottom: 10px;
+}
+
+/* 💖 Topic Buttons Section */
+#topic-buttons {
+  margin: 10px auto;
+  text-align: center;
+  width: 95%;
+  max-width: 900px;
+}
+
+.topic-btn {
+  background: #ec407a;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 5px;
+  transition: 0.2s ease;
+}
+
+.topic-btn:hover {
+  background: #d81b60;
+  transform: translateY(-1px);
+}
+
+/* 💕 Scrollbar Customization */
+#chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+  background: #ec407a;
+  border-radius: 10px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 600px) {
+  #chat-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #user-input {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  #chat-form button {
+    width: 100%;
+  }
+
+  #chat-box {
+    height: 350px;
+  }
+}

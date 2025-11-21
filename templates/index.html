@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <title>Women Health Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h2>💖 Women Health Chatbot</h2>
+
+  <div id="chat-box">
+    <div class="bot">I can help with period tracking, cramps, hygiene, diet, and cycle predictions.</div>
+  </div>
+
+  <form id="chat-form">
+    <input type="text" id="user-input" placeholder="Type your message..." required>
+    <button type="submit">Send</button>
+  </form>
+
+  <div id="update-form">
+    <h3>Update Period Info</h3>
+    <label>Last Period Date (YYYY-MM-DD):</label>
+    <input type="text" id="lmp-date" placeholder="2025-10-10"><br>
+    <label>Cycle Length (days):</label>
+    <input type="number" id="cycle-length" value="28"><br>
+    <button id="update-btn">Update</button>
+  </div>
+
+  <div id="topic-buttons" style="margin:10px auto; width:50%; text-align:center;">
+    <button class="topic-btn" data-topic="period date">🩸 Period Date</button>
+    <button class="topic-btn" data-topic="diet">🍎 Diet</button>
+    <button class="topic-btn" data-topic="cramps">🌼 Cramps</button>
+    <button class="topic-btn" data-topic="pcos/pcod">💗 PCOS/PCOD </button>
+    <button class="topic-btn" data-topic="fitness">💪 Fitness</button>
+    <button class="topic-btn" data-topic="mental health">🧠 Mental Health</button>
+    <button class="topic-btn" data-topic="skin care">🧴 Skin Care</button>
+  </div>
+
+  <!-- ✅ Updated JavaScript -->
+  <script>
+    const chatForm = document.getElementById("chat-form");
+    const chatBox = document.getElementById("chat-box");
+    const input = document.getElementById("user-input");
+
+    // --- Reset chat on page load ---
+    window.onload = () => {
+      chatBox.innerHTML = `<div class="bot">Hi! I can predict your cycle, give tips, and answer health questions 💕</div>`;
+    };
+
+    // --- Function to send and display messages ---
+    async function sendMessage(msg, isButton = false) {
+      if (!msg) return;
+
+      // Add user message bubble
+      chatBox.innerHTML += `<div class="user">${isButton ? "You selected: " : "You: "}${msg}</div>`;
+
+      // Send message to backend
+      const res = await fetch("/get", {
+        method: "POST",
+        body: new URLSearchParams({ msg })
+      });
+
+      const data = await res.json();
+      chatBox.innerHTML += `<div class="bot">${data.reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Clear input if user typed
+      if (!isButton) input.value = "";
+    }
+
+    // --- Handle text input form submission ---
+    chatForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = input.value.trim();
+      await sendMessage(msg);
+    };
+
+    // --- Handle period info update ---
+    document.getElementById("update-btn").onclick = async () => {
+      const lmp = document.getElementById("lmp-date").value.trim();
+      const cycle_length = document.getElementById("cycle-length").value.trim();
+
+      if (!lmp || !cycle_length) {
+        chatBox.innerHTML += `<div class="bot">⚠️ Please fill both fields before updating.</div>`;
+        return;
+      }
+
+      const res = await fetch("/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lmp, cycle_length })
+      });
+
+      const data = await res.json();
+      chatBox.innerHTML += `<div class="bot">${data.message}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    // --- Handle topic button clicks ---
+    const topicMessages = {
+      period: "Predict my next period",
+      diet: "Give me a healthy diet tip",
+      cramps: "Suggest relief for cramps",
+      pcos: "Tell me about PCOS care tips",
+      fitness: "Give me fitness or workout suggestions",
+      mental: "How to manage mood swings or stress",
+      skin: "Give me skincare tips"
+    };
+
+    document.querySelectorAll(".topic-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const topic = btn.dataset.topic;
+        const message = topicMessages[topic] || topic;
+        await sendMessage(message, true);
+      };
+    });
+  </script>
+</body>
+</html>
